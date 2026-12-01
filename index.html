@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibePlayer — музыка из Я.Музыки на твоём ПК</title>
+<style>
+  :root {
+    --bg: #070b22;
+    --card: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.18);
+    --text: #eef2ff;
+    --muted: #a9b2d6;
+    --accent: #78aaff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(1200px 700px at 70% -10%, #1b2260 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .logo { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+  .logo span { color: var(--accent); }
+
+  .hero { padding: 80px 0 60px; text-align: center; }
+  .hero h1 { font-size: 44px; line-height: 1.15; margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 auto 34px; }
+
+  .btn {
+    display: inline-block; padding: 16px 40px; border-radius: 999px;
+    background: linear-gradient(135deg, #4d8dff, #78aaff);
+    color: #fff; font-size: 17px; font-weight: 600; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(120, 170, 255, 0.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(120, 170, 255, 0.5); }
+  .btn-ghost {
+    display: inline-block; padding: 15px 34px; margin-left: 12px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--text); text-decoration: none;
+    font-size: 17px; transition: background .15s ease;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+  .meta { margin-top: 14px; color: var(--muted); font-size: 13px; }
+
+  .features {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; padding: 40px 0 80px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 26px; backdrop-filter: blur(8px);
+  }
+  .card h3 { margin-bottom: 10px; font-size: 18px; }
+  .card p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .card .ico { font-size: 30px; margin-bottom: 14px; display: block; }
+
+  section.how { padding: 0 0 80px; }
+  section.how h2 { font-size: 28px; margin-bottom: 24px; }
+  .step { display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start; }
+  .step b {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(120,170,255,0.18); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .step .txt { padding-top: 6px; color: var(--muted); }
+  .step .txt code {
+    background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 6px;
+    font-size: 13px; color: var(--text);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 40px; color: var(--muted); font-size: 13px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 32px; }
+    .btn-ghost { margin: 14px 0 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">Vibe<span>Player</span></div>
+  </header>
+
+  <div class="hero">
+    <h1>Музыка из Я.Музыки — <em>напрямую на твоём ПК</em></h1>
+    <p>Лёгкий WPF-плеер: вход по логину Яндекса, поиск, синхронизированный караоке-текст,
+       мини-трей с громкостью и выбором устройства вывода.</p>
+    <a class="btn" href="https://github.com/fade7418/VibePlayer/releases/latest/download/VibePlayerSetup.exe" download>⬇ Скачать установщик</a>
+    <a class="btn-ghost" href="#how">Как установить</a>
+    <div class="meta">Windows 10/11 · 64-бит · бесплатно</div>
+  </div>
+
+  <div class="features">
+    <div class="card">
+      <span class="ico">🔎</span>
+      <h3>Поиск по всей музыке</h3>
+      <p>Ищешь трек — получаешь его мгновенно. Тонкий скроллбар и живой интерфейс в тёмном стиле.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🎤</span>
+      <h3>Караоке по словам</h3>
+      <p>Слова подсвечиваются в такт песне — как в приложении Я.Музыки, но на твоём рабочем столе.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🔊</span>
+      <h3>Громкость и вывод</h3>
+      <p>Слайдер системной громкости прямо в плеере и переключение устройства вывода одним кликом.</p>
+    </div>
+    <div class="card">
+      <span class="ico">💙</span>
+      <h3>Мои треки</h3>
+      <p>Твои лайки и плейлисты всегда под рукой — открываются одним нажатием.</p>
+    </div>
+  </div>
+
+  <section class="how" id="how">
+    <h2>Как установить</h2>
+    <div class="step"><b>1</b><div class="txt">Нажми <b>«Скачать установщик»</b> — файл попадёт в загрузки.</div></div>
+    <div class="step"><b>2</b><div class="txt">Запусти <code>VibePlayerSetup.exe</code>. Windows может спросить подтверждение — это обычное сообщение для приложений вне Microsoft Store.</div></div>
+    <div class="step"><b>3</b><div class="txt">Войди по логину Яндекса — и слушай.</div></div>
+  </section>
+
+  <footer>
+    <div>© 2026 VibePlayer. Все права на музыку принадлежат правообладателям.</div>
+    <div><a href="mailto:you@example.com">Написать автору</a></div>
+  </footer>
+
+</div>
+</body>
+</html>
